@@ -1,0 +1,367 @@
+:root {
+  --paper: #eaeee0;
+  --paper-panel: #f3f5ea;
+  --rule: #c3cdb2;
+  --rule-strong: #a9b596;
+  --margin-red: #a3402c;
+  --ink: #23301f;
+  --ink-soft: #5b6b52;
+  --credit: #2f6b4a;
+  --debit: #a3402c;
+  --brass: #8a6a3a;
+  --brass-dark: #6e5329;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--rule) 32px
+  );
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+#root {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  position: relative;
+}
+
+/* the red margin rule, like a physical ledger page */
+#root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 64px;
+  width: 1px;
+  background: var(--margin-red);
+  opacity: 0.35;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-left: 24px;
+}
+
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.masthead .date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.subtitle {
+  padding-left: 24px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-bottom: 32px;
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* ---- Summary ledger strip ---- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule-strong);
+  border: 1px solid var(--rule-strong);
+  margin: 0 0 32px 24px;
+}
+
+.summary .cell {
+  background: var(--paper-panel);
+  padding: 16px 18px;
+}
+
+.summary .cell .label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.summary .cell .amount {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.summary .cell.credit .amount { color: var(--credit); }
+.summary .cell.debit .amount { color: var(--debit); }
+.summary .cell.balance .amount { color: var(--ink); }
+
+/* ---- Entry form ---- */
+.entry-form {
+  margin: 0 0 28px 24px;
+  background: var(--paper-panel);
+  border: 1px solid var(--rule-strong);
+  padding: 18px;
+}
+
+.entry-form .form-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.entry-form form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px;
+}
+
+.entry-form input,
+.entry-form select {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  padding: 9px 10px;
+  border: 1px solid var(--rule-strong);
+  background: #fff;
+  color: var(--ink);
+}
+
+.entry-form input:focus,
+.entry-form select:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+
+.entry-form .type-toggle {
+  display: flex;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+}
+
+.entry-form .type-toggle button {
+  flex: 1;
+  border: none;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 9px 6px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.entry-form .type-toggle button.active-debit {
+  background: var(--debit);
+  color: #fff;
+}
+
+.entry-form .type-toggle button.active-credit {
+  background: var(--credit);
+  color: #fff;
+}
+
+.entry-form button.submit {
+  font-family: var(--font-mono);
+  background: var(--brass);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+.entry-form button.submit:hover {
+  background: var(--brass-dark);
+}
+
+/* ---- Filter bar ---- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px 24px;
+  padding-left: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.filter-bar select {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  border: 1px solid var(--rule-strong);
+  background: #fff;
+  color: var(--ink);
+}
+
+.filter-bar .clear-all {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--debit);
+  color: var(--debit);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.filter-bar .clear-all:hover {
+  background: var(--debit);
+  color: #fff;
+}
+
+/* ---- Ledger table ---- */
+.ledger {
+  margin-left: 24px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 110px 120px 30px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-row .col-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.ledger-row .col-desc {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-row .col-desc .desc {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.ledger-row .col-desc .cat {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--brass-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.ledger-row .col-amount {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  text-align: right;
+  font-weight: 700;
+}
+
+.ledger-row .col-amount.credit { color: var(--credit); }
+.ledger-row .col-amount.debit { color: var(--debit); }
+
+.ledger-row .col-running {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.ledger-row .col-delete {
+  background: none;
+  border: none;
+  color: var(--rule-strong);
+  cursor: pointer;
+  font-size: 1rem;
+  justify-self: end;
+}
+
+.ledger-row .col-delete:hover {
+  color: var(--debit);
+}
+
+.ledger-head {
+  display: grid;
+  grid-template-columns: 90px 1fr 110px 120px 30px;
+  gap: 10px;
+  padding: 0 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.ledger-head .col-amount,
+.ledger-head .col-running {
+  text-align: right;
+}
+
+.empty-state {
+  padding: 40px 4px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+footer.stamp {
+  margin: 40px 0 0 24px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+@media (max-width: 720px) {
+  #root::before { left: 20px; }
+  .masthead, .subtitle, .summary, .entry-form, .filter-bar, .ledger, footer.stamp {
+    margin-left: 8px;
+  }
+  .summary { grid-template-columns: 1fr; }
+  .entry-form form { grid-template-columns: 1fr; }
+  .ledger-row, .ledger-head {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "desc desc"
+      "date amount"
+      "running delete";
+  }
+  .ledger-head { display: none; }
+  .ledger-row .col-date { grid-area: date; }
+  .ledger-row .col-desc { grid-area: desc; }
+  .ledger-row .col-amount { grid-area: amount; }
+  .ledger-row .col-running { grid-area: running; }
+  .ledger-row .col-delete { grid-area: delete; }
+}
